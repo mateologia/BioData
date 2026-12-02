@@ -1,126 +1,96 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pangenoma - Jogo de Genômica</title>
-  <link rel="stylesheet" href="css/styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioData</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <canvas id="bgCanvas"></canvas>
+<div class="container">
+    <button id="theme-toggle" class="theme-toggle" title="Alternar Modo Escuro">🌙</button>
 
-  <!-- Notificação Flutuante de Conquista -->
-  <div id="achievement-toast">
-    <div style="font-size: 2.2rem;" id="toast-icon">🏆</div>
-    <div>
-      <div style="font-size: 0.75rem; color: var(--gold); text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Conquista Desbloqueada!</div>
-      <div style="font-size: 1.05rem; font-weight: 700; color: #fff;" id="toast-title">Título</div>
-    </div>
-  </div>
+    <!-- Tela Inicial -->
+    <div id="start-screen" class="screen active">
+        <h1>BioData</h1>
+        <p>Conteúdo da disciplina de Bioinformática Geral</p>
+        
+        <div class="modules-wrapper">
+            <!-- Módulo 1 -->
+            <div class="module-card">
+                <h2>Módulo 1: Formatos, Alinhamento e RNA-Seq Bulk</h2>
+                <div class="mode-buttons">
+                    <button class="btn" data-module="mod1" data-mode="sequential">
+                        Modo Sequencial<br>
+                        <span class="btn-subtitle">Perguntas na ordem, opções embaralhadas</span>
+                    </button>
+                    <button class="btn mode-random" data-module="mod1" data-mode="random">
+                        Modo Aleatório<br>
+                        <span class="btn-subtitle">Perguntas e opções embaralhadas</span>
+                    </button>
+                </div>
+            </div>
 
-  <main class="container">
-    <!-- MENU PRINCIPAL -->
-    <section id="screen-menu" class="screen active">
-      <h1 class="brand-title">Pangenoma</h1>
-      <p class="subtitle">Plataforma Interativa de Fixação em Genômica e Bioinformática</p>
-      <div class="menu-options">
-        <button class="btn" onclick="startQuiz('intro')">1. Introdução à Genômica</button>
-        <button class="btn btn-mode-2" onclick="startQuiz('estrutura')">2. Estrutura e Organização de Genomas</button>
-        <button class="btn btn-mode-3" onclick="startQuiz('ferramentas')">3. Ferramentas de Obtenção e Avaliação de Genomas</button>
-        <button class="btn btn-mode-4" onclick="startQuiz('transcriptoma')">4. Transcriptômica</button>
-        <button class="btn btn-mode-5" onclick="startQuiz('proteomica')">5. Proteômica</button>
-        <button class="btn btn-mode-6" onclick="startQuiz('sistemas')">6. Biologia de Sistemas</button>
-        <button class="btn btn-mode-7" onclick="startQuiz('metagenomica')">7. Metagenômica</button>
-        <button class="btn btn-mode-8" onclick="startQuiz('evolucaoGenomas')">8. Evolução de Genomas</button>
-        <button class="btn btn-mode-9" onclick="startQuiz('genomicaComparativa')">9. Genômica Comparativa</button>
-        <button class="btn btn-mode-10" onclick="startQuiz('projetoGenomaHumanoEtica')">10. Projeto Genoma Humano e Ética</button>
-        <button class="btn btn-achievements" onclick="openAchievements()">🏆 Conquistas (<span id="ach-count-badge">0/14</span>)</button>
-      </div>
-    </section>
-
-    <!-- TELA DE CONQUISTAS -->
-    <section id="screen-achievements" class="screen">
-      <div class="hud">
-        <span class="hud-badge">Quadro de Honra</span>
-        <span class="hud-badge" id="ach-progress-header">0 de 14 Desbloqueadas</span>
-      </div>
-      <h2 style="color: var(--text-bright); text-align: center; margin-bottom: 6px;">Conquistas e Marcos</h2>
-      <p style="text-align: center; font-size: 0.9rem; color: #8b949e; margin-bottom: 20px;">
-        Suas conquistas ficam salvas no seu navegador com data e horário de obtenção.
-      </p>
-
-      <div class="achievements-grid" id="achievements-list"></div>
-
-      <div class="ach-actions">
-        <button class="btn btn-secondary btn-sm" onclick="exportAchievements()">📥 Exportar Conquistas (.json)</button>
-        <button class="btn btn-danger btn-sm" onclick="clearAchievements()">🗑️ Deletar Dados</button>
-        <button class="btn btn-secondary btn-sm" onclick="returnToMenu()">← Voltar ao Menu</button>
-      </div>
-    </section>
-
-    <!-- TELA DE QUIZ -->
-    <section id="screen-quiz" class="screen">
-      <div class="hud">
-        <span class="hud-badge" id="hud-mode">Modo</span>
-        <span class="hud-badge" id="hud-progress">Questão: 1/10</span>
-        <span class="hud-badge timer-badge" id="hud-timer">⏱ 60s</span>
-        <span class="hud-badge" id="hud-score">Pontos: 0</span>
-      </div>
-
-      <div class="timer-bar-container">
-        <div class="timer-bar" id="timer-bar"></div>
-      </div>
-
-      <div id="visual-wrapper" class="visual-container" style="display: none;">
-        <div id="visual-graphic"></div>
-        <span class="visual-caption" id="visual-caption"></span>
-      </div>
-
-      <h2 class="question-title" id="question-text">Pergunta...</h2>
-      <div class="options-grid" id="options-container"></div>
-      <div class="feedback-box" id="feedback"></div>
-      <button class="btn btn-next" id="btn-next" onclick="nextQuestion()">Próxima Questão →</button>
-    </section>
-
-    <!-- RESULTADOS COM PAINEL DE ERROS -->
-    <section id="screen-results" class="screen">
-      <div class="results-content">
-        <h2 style="color: var(--text-bright); margin-bottom: 8px;">Desafio Concluído!</h2>
-        <div class="score-circle" id="final-score">0 pts</div>
-        <div class="score-subtitle" id="final-correctness">0 / 0 acertos</div>
-        <p id="final-message" style="margin-bottom: 24px; color: #8b949e; line-height: 1.5;"></p>
-
-        <div id="review-area" class="review-container" style="display: none;">
-          <h3 class="review-title">⚠️ Questões para Revisão Conceitual</h3>
-          <div id="review-list"></div>
+            <!-- Módulo 2 -->
+            <div class="module-card">
+                <h2>Módulo 2: scRNA-seq e Docking Molecular</h2>
+                <div class="mode-buttons">
+                    <button class="btn mode-mod2-seq" data-module="mod2" data-mode="sequential">
+                        Modo Sequencial<br>
+                        <span class="btn-subtitle">Perguntas na ordem, opções embaralhadas</span>
+                    </button>
+                    <button class="btn mode-mod2-rnd" data-module="mod2" data-mode="random">
+                        Modo Aleatório<br>
+                        <span class="btn-subtitle">Perguntas e opções embaralhadas</span>
+                    </button>
+                </div>
+            </div>
         </div>
+    </div>
 
-        <button class="btn btn-secondary" style="margin: 24px auto 0;" onclick="returnToMenu()">Voltar ao Menu Principal</button>
-      </div>
-    </section>
-  </main>
+    <!-- Tela do Quiz -->
+    <div id="quiz-screen" class="screen">
+        <button id="btn-back-menu" class="back-btn">⬅ Voltar ao Menu</button>
+        
+        <div class="stats">
+            <span id="question-counter">Questão 1 / 30</span>
+            <span id="score-counter">Acertos: 0</span>
+        </div>
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        
+        <div id="question-text" class="question-text"></div>
+        <div id="options-container" class="options-grid"></div>
+        
+        <div id="justification-container" class="justification-container">
+            <div id="justification-title" class="justification-title"></div>
+            <div id="justification-text" class="justification-text"></div>
+        </div>
+        
+        <div id="next-btn-container" class="next-btn-container">
+            <button id="next-btn" class="next-btn">Próxima questão ➡</button>
+        </div>
+    </div>
 
-  <!-- Configurações e Ilustrações -->
-  <script src="js/config.js"></script>
-  <script src="js/graphics.js"></script>
+    <!-- Tela de Resultados -->
+    <div id="result-screen" class="screen">
+        <h1>Fim de Jogo!</h1>
+        <p>Aqui está o seu resultado final:</p>
+        
+        <div id="final-score" class="score-display">0/30</div>
+        <div id="final-grade" class="grade-display">Nota: 0.0 / 10</div>
+        
+        <p id="feedback-msg"></p>
+        
+        <div class="mode-buttons">
+            <button id="btn-restart" class="btn">Jogar Novamente (Mesmo Modo)</button>
+            <button id="btn-result-menu" class="btn mode-menu">⬅ Voltar ao Menu</button>
+        </div>
+    </div>
+</div>
 
-  <!-- Banco de Questões por Módulo -->
-  <script>window.questionDatabase = {};</script>
-  <script src="js/questions/intro.js"></script>
-  <script src="js/questions/estrutura.js"></script>
-  <script src="js/questions/ferramentas.js"></script>
-  <script src="js/questions/transcriptoma.js"></script>
-  <script src="js/questions/proteomica.js"></script>
-  <script src="js/questions/sistemas.js"></script>
-  <script src="js/questions/metagenomica.js"></script>
-  <script src="js/questions/evolucaoGenomas.js"></script>
-  <script src="js/questions/genomicaComparativa.js"></script>
-  <script src="js/questions/projetoGenomaHumanoEtica.js"></script>
-
-  <!-- Sistemas do Jogo -->
-  <script src="js/achievements.js"></script>
-  <script src="js/engine.js"></script>
-  <script src="js/canvas.js"></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
