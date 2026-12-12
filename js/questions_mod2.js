@@ -3,40 +3,39 @@ export const questionsMod2 = [
     // BLOCO A: SINGLE-CELL RNA-SEQ (AULA 8)
     // ==========================================
     {
-        question: "Quais são as principais diferenças entre o bulk RNA-seq e o scRNA-seq, e por que o scRNA-seq apresenta tantos valores zero na matriz de contagem?",
+        question: "Quais são as principais diferenças entre o bulk RNA-seq e o scRNA-seq, e por que o scRNA-seq apresenta tantos zeros na matriz?",
         options: [
-            "O scRNA-seq calcula a média transcricional do tecido e detecta cerca de 10.000 genes por célula, reduzindo os valores zero.",
-            "O scRNA-seq revela a heterogeneidade celular ao distinguir tipos específicos, mas detecta menos genes (200 a 6.000) e apresenta muitos zeros (dropouts) pela baixa quantidade de RNA individual.",
-            "O bulk RNA-seq isola cada célula em gotículas para medir subpopulações raras, enquanto o scRNA-seq sequencia apenas DNA genômico.",
-            "Os muitos zeros no scRNA-seq ocorrem exclusivamente por falhas na montagem do genoma de referência, já que cada célula possui o mesmo volume de RNA de uma amostra bulk."
+            "O scRNA-seq mede a expressão média da amostra total e detecta cerca de 10.000 genes por célula, mas gera muitos zeros devido à alta profundidade de leitura.",
+            "O scRNA-seq revela a heterogeneidade entre tipos celulares e detecta de 200 a 6.000 genes, gerando muitos zeros pela baixa quantidade inicial de RNA.",
+            "O bulk RNA-seq isola subpopulações raras em gotículas e detecta de 200 a 6.000 genes, enquanto o scRNA-seq apresenta poucos zeros por sequenciar DNA.",
+            "O scRNA-seq distingue linhagens celulares usando pools teciduais e detecta 10.000 genes, mas acumula zeros pela degradação proposital do cDNA na PCR."
         ],
         answer: 1,
-        justification: "Enquanto o bulk RNA-seq fornece apenas uma expressão média da amostra (detectando cerca de 10.000 genes com poucos zeros e sem distinguir subpopulações), o scRNA-seq analisa células individualmente, revelando a heterogeneidade celular (200 a 6.000 genes detectados por célula) e exibindo alta frequência de zeros (dropouts) devido à baixíssima quantidade de RNA inicial de cada célula."
+        justification: "Enquanto o bulk RNA-seq calcula uma expressão média de todas as células misturadas (detectando cerca de 10.000 genes com poucos zeros, mas sem distinguir tipos celulares), o scRNA-seq analisa células individualmente, revelando a heterogeneidade celular (200 a 6.000 genes detectados) e gerando muitos zeros (dropouts) pela quantidade diminuta de RNA em cada célula."
     },
     {
-        question: "Qual é a principal diferença técnica, de escala e de custo entre as metodologias 10x Genomics e Smart-seq2 utilizadas em scRNA-seq?",
+        question: "Quais são as principais diferenças técnicas, de escala e de custo entre as metodologias 10x Genomics e Smart-seq2?",
         options: [
-            "O Smart-seq2 utiliza microfluídica para sequenciar até 100.000 células com UMIs, enquanto o 10x Genomics cobre o transcrito inteiro em placas de 96 poços.",
-            "Ambas as metodologias oferecem cobertura full-length e utilizam UMIs, diferenciando-se apenas pelo custo por célula.",
-            "O 10x Genomics sequencia apenas as extremidades 3' ou 5' com UMIs em alta escala (100 a 100.000 células) e baixo custo, enquanto o Smart-seq2 cobre o transcrito inteiro sem UMIs em menor escala (96 a 384 células) e maior custo.",
-            "O 10x Genomics permite analisar isoformas completas por marcar todo o mRNA, ao passo que o Smart-seq2 captura apenas a cauda poli-A terminal."
+            "O Smart-seq2 captura apenas extremidades 3' com UMIs em até 100.000 células a baixo custo, enquanto o 10x Genomics cobre transcritos inteiros sem UMIs.",
+            "Ambas as técnicas cobrem o transcrito inteiro e empregam UMIs, mas o 10x Genomics custa até 69 dólares por célula e processa no máximo 384 células.",
+            "O 10x Genomics marca extremidades 3' ou 5' com UMIs em até 100.000 células a baixo custo, enquanto o Smart-seq2 cobre o transcrito inteiro sem UMIs.",
+            "O 10x Genomics analisa isoformas completas em placas de 96 poços sem UMIs, enquanto o Smart-seq2 utiliza microfluídica para sequenciar milhões de células."
         ],
         answer: 2,
-        justification: "A plataforma 10x Genomics (baseada em microfluídica) utiliza UMIs e marca apenas as extremidades 3' ou 5', permitindo processar de 100 a 100.000 células a um custo reduzido (2 a 4 dólares/célula), mas perdendo informações de isoformas. Já o Smart-seq2 realiza cobertura do transcrito inteiro (full-length) sem UMIs, atendendo de 96 a 384 células com custo mais elevado (28 a 69 dólares/célula)."
+        justification: "O 10x Genomics (baseado em microfluídica) utiliza UMIs e cobre apenas as extremidades 3' ou 5', permitindo sequenciar de 100 a 100.000 células por 2 a 4 dólares/célula (sem informações de isoformas completas). Já o Smart-seq2 realiza cobertura do transcrito inteiro (full-length) sem UMIs, processando de 96 a 384 células a um custo de 28 a 69 dólares/célula."
     },
     {
-        question: "No preparo de bibliotecas de scRNA-seq (como na plataforma 10x Genomics), o que são os UMIs e o código de célula (cell barcode) e para que servem?",
+        question: "No preparo de bibliotecas de scRNA-seq, o que são os UMIs e o código de célula e para que cada um serve?",
         options: [
-            "O cell barcode identifica de qual célula cada transcrito se originou, enquanto o UMI marca cada molécula individual de RNA/cDNA antes da amplificação para remover vieses de PCR e quantificar a expressão com maior acurácia.",
-            "O UMI identifica a espécie do organismo sequenciado, enquanto o cell barcode corrige erros de pareamento de bases durante o alinhamento ao genoma.",
-            "O cell barcode marca cada cópia gerada após a amplificação por PCR, enquanto o UMI separa células vivas de células mortas antes da lise celular.",
-            "Ambos são adaptadores adicionados apenas após o sequenciamento para converter matrizes esparsas em arquivos .h5ad."
+            "O código de célula identifica de qual célula veio o transcrito, enquanto o UMI marca cada molécula individual de cDNA para remover ruídos de amplificação.",
+            "O UMI identifica a célula de origem de cada leitura, enquanto o código de célula etiqueta moléculas duplicadas após a PCR para corrigir erros de leitura.",
+            "O código de célula distingue isoformas alternativas do transcrito, enquanto o UMI separa células viáveis de células mortas antes da captura em gotículas.",
+            "O UMI determina a posição espacial da célula no tecido intacto, enquanto o código de célula normaliza a contagem bruta de genes mitocondriais na matriz."
         ],
         answer: 0,
-        justification: "O cell barcode identifica a célula de origem de cada transcrito capturado na gotícula. Já o UMI (Unique Molecular Identifier, de 4 a 10 pb) é adicionado durante a formação do cDNA para etiquetar cada molécula individual antes da amplificação, eliminando o ruído de duplicação por PCR e tornando a estimativa de expressão gênica mais precisa."
+        justification: "O código de célula (cell barcode) identifica de qual célula cada transcrito se originou. Já o UMI (Unique Molecular Identifier, de 4 a 10 pb) é adicionado durante a formação do cDNA para marcar cada molécula individual capturada antes da PCR, eliminando vieses de amplificação e estimando a expressão de forma mais acurada."
     },
     {
-        {
         question: "O que medem nCount_RNA, nFeature_RNA e percent.mt no Seurat, e como essas métricas orientam o controle de qualidade?",
         options: [
             "Medem o número de genes únicos, o total de UMIs e a fração mitocondrial; filtram-se valores baixos como doublets, valores altos como gotículas vazias e baixo percent.mt como células rompidas.",
@@ -48,128 +47,128 @@ export const questionsMod2 = [
         justification: "nCount_RNA mede o total de moléculas (UMIs), nFeature_RNA mede o número de genes distintos detectados e percent.mt mede a porcentagem de leituras mitocondriais. Na filtragem, descartam-se células com contagens e genes muito baixos (gotículas vazias ou células mortas), muito altos (doublets) e com percent.mt elevado (células rompidas que perderam RNA citoplasmático)."
     },
     {
-        question: "Qual é a sequência correta das etapas do fluxo padrão de análise no Seurat, e qual é a diferença funcional entre PCA e UMAP?",
+        question: "Qual é a ordem correta das etapas do fluxo de análise no Seurat, e qual é a diferença entre PCA e UMAP?",
         options: [
-            "Count matrix, UMAP, PCA, normalização e QC; o PCA serve apenas para visualização 2D final, enquanto o UMAP realiza a regressão linear dos dados brutos.",
-            "Count matrix, QC e filtragem, normalização, seleção de genes altamente variáveis, scaling, PCA, clustering e UMAP; o PCA faz redução linear para capturar variância e embasar o clustering, enquanto o UMAP faz redução não-linear para visualização.",
-            "Normalização, scaling, alinhamento de leituras, UMAP e filtragem; ambos são métodos lineares idênticos que diferem apenas na escala de cores.",
-            "Count matrix, scaling, remoção de UMIs, clustering e PCA; o UMAP substitui a normalização ao eliminar efeitos de lote diretamente na matriz bruta."
+            "Matriz, PCA, normalização, UMAP, scaling e clustering; o PCA projeta clusters em 2D e o UMAP realiza a redução linear da variância gênica.",
+            "Matriz, QC, normalização, genes variáveis, scaling, PCA, clustering e UMAP; o PCA faz redução linear para clustering e o UMAP faz projeção não-linear.",
+            "QC, scaling, matriz, UMAP, genes variáveis, normalização e PCA; ambos aplicam redução linear idêntica para agrupar células por expressão média.",
+            "Normalização, matriz, clustering, QC, PCA, UMAP e scaling; o UMAP calcula componentes principais lineares e o PCA remove efeitos de lote técnicos."
         ],
         answer: 1,
-        justification: "O pipeline padrão do Seurat segue a ordem: Count matrix -> QC e filtragem -> Normalização -> Genes altamente variáveis -> Scaling -> PCA -> Clustering -> UMAP. O PCA realiza redução linear de dimensionalidade para sintetizar a variância principal e servir de base para a clusterização, enquanto o UMAP aplica redução não-linear para projetar e visualizar os agrupamentos em 2D."
+        justification: "O fluxo do Seurat segue: Count matrix -> QC e filtragem -> Normalização -> Genes altamente variáveis -> Scaling -> PCA -> Clustering -> UMAP. O PCA executa redução linear de dimensionalidade para capturar os eixos principais de variância e embasar o clustering, enquanto o UMAP realiza redução não-linear para visualização bidimensional dos agrupamentos."
     },
     {
-        question: "Quando é necessário integrar dados em análises single-cell e como se diferenciam as integrações horizontal, vertical e diagonal?",
+        question: "Quando é necessário integrar dados em scRNA-seq, e como se diferenciam as integrações horizontal, vertical e diagonal?",
         options: [
-            "Integra-se apenas quando há uma única amostra; a horizontal usa células como âncoras, a vertical usa genes como âncoras e a diagonal combina apenas dados de bulk RNA-seq.",
-            "A integração é usada exclusivamente para remover genes mitocondriais; todas as três modalidades exigem que as mesmas células e os mesmos genes sejam medidos simultaneamente.",
-            "É necessária ao combinar múltiplos datasets de scRNA-seq (como tratado e controle) ou dados multiômicos; a horizontal usa features (genes) como âncoras, a vertical usa as mesmas células como âncoras e a diagonal ocorre sem âncoras diretas (células e features distintas).",
-            "A integração diagonal usa genes como âncoras entre pacientes distintos, enquanto a horizontal alinha dados de ATAC-seq e RNA-seq obtidos da mesma célula."
+            "Ao analisar uma única amostra; a horizontal usa células como âncoras, a vertical usa genes como âncoras e a diagonal combina apenas dados bulk.",
+            "Ao remover células mortas; a horizontal alinha coordenadas UMAP, a vertical normaliza contagens e a diagonal exige as mesmas células e genes.",
+            "Ao unir múltiplos datasets ou multiômica; a horizontal ancora por genes, a vertical ancora pelas mesmas células e a diagonal ocorre sem âncoras.",
+            "Ao sequenciar isoformas longas; a diagonal ancora por genes compartilhados, enquanto a horizontal e a vertical exigem amostras do mesmo paciente."
         ],
         answer: 2,
-        justification: "A integração é indicada para unir múltiplos conjuntos de scRNA-seq (ex.: amostras tratadas vs. controle) ou modalidades multiômicas (ex.: scRNA-seq + scATAC-seq). Na integração horizontal, os genes compartilhados (features) atuam como âncoras entre células de amostras distintas; na vertical, as próprias células medidas em múltiplas ômicas servem como âncoras; e na diagonal não há âncoras diretas, pois tanto células quanto features são distintas."
+        justification: "Integra-se ao combinar múltiplos conjuntos de scRNA-seq (ex.: tratado vs. controle) ou modalidades multiômicas (ex.: scRNA-seq e scATAC-seq). A integração horizontal usa genes compartilhados (features) como âncoras entre células diferentes; a vertical usa as mesmas células medidas em múltiplas ômicas como âncoras; e a diagonal ocorre sem âncoras diretas (células e features distintas)."
     },
     {
-        question: "O que é o efeito de lote (batch effect), por que ele atrapalha a comparação entre condições experimentais e como um bom desenho experimental evita o problema?",
+        question: "O que é o efeito de lote, por que ele atrapalha a comparação entre condições e como um bom desenho experimental evita esse problema?",
         options: [
-            "São variações técnicas não-biológicas entre corridas ou preparos que separam células por lote em vez de tipo celular, confundindo a análise; evita-se balanceando e processando condições diferentes juntas no mesmo lote.",
-            "É a perda natural de transcritos mitocondriais durante o UMAP que impede o cálculo do PCA; evita-se aumentando o parâmetro exhaustiveness do alinhamento.",
-            "Refere-se à diferença biológica real entre células tumorais e saudáveis; evita-se processando todas as amostras controle em um mês e todas as tratadas no mês seguinte.",
-            "É o excesso de células capturadas em uma única gotícula (doublet); evita-se substituindo o sequenciamento single-cell por bulk RNA-seq."
+            "São variações técnicas não-biológicas que agrupam células por experimento em vez de tipo celular; evita-se processando condições diferentes no mesmo lote.",
+            "É a perda aleatória de transcritos pouco expressos durante a captura em gotículas; evita-se aumentando o número de ciclos de amplificação por PCR.",
+            "São diferenças transcricionais reais entre tecidos saudáveis e tumorais; evita-se sequenciando cada condição biológica em corridas e meses separados.",
+            "É o encapsulamento simultâneo de duas células na mesma gotícula de óleo; evita-se aplicando filtros rigorosos de percentual mitocondrial no Seurat."
         ],
         answer: 0,
-        justification: "O efeito de lote corresponde a variações técnicas não-biológicas (dias diferentes, reagentes, operadores ou corridas de sequenciamento) que fazem as células agruparem-se por lote no UMAP, mascarando ou confundindo diferenças biológicas reais entre condições (como controle vs. estimulado). Um bom desenho experimental evita esse viés processando amostras de diferentes condições em paralelo dentro dos mesmos lotes."
+        justification: "O efeito de lote (batch effect) consiste em variações técnicas não-biológicas entre corridas, dias ou reagentes que fazem as células separarem-se por lote no UMAP em vez de tipo celular, confundindo a comparação entre condições. Um bom desenho experimental evita esse viés processando amostras de diferentes condições juntas nos mesmos lotes."
     },
     {
-        question: "Após gerar os clusters no Seurat, qual é o procedimento utilizado para descobrir e anotar o tipo celular correspondente a cada agrupamento?",
+        question: "Após a obtenção dos clusters no fluxo do Seurat, como se descobre o tipo celular correspondente a cada agrupamento?",
         options: [
-            "Ordenando os clusters pelo número total de UMIs, pois cada tipo celular possui uma contagem exata e fixa de transcritos.",
-            "Observando apenas as coordenadas geométricas do UMAP, já que linfócitos T sempre aparecem no quadrante superior esquerdo.",
-            "Calculando a porcentagem de genes mitocondriais de cada grupo, visto que células imunes não possuem mitocôndrias.",
-            "Identificando os genes diferencialmente mais expressos em cada cluster e comparando-os (por heatmaps ou sobreposição no UMAP) com marcadores canônicos conhecidos da literatura."
+            "Ordenando os clusters pela contagem total de UMIs, já que cada linhagem celular apresenta um número fixo e exclusivo de transcritos.",
+            "Avaliando a posição espacial dos pontos nos eixos do UMAP, pois populações linfoides ocupam sempre a região superior do gráfico.",
+            "Calculando a razão entre genes nucleares e mitocondriais, visto que células mieloides não expressam transcritos mitocondriais.",
+            "Identificando os genes diferencialmente mais expressos em cada cluster e comparando-os com marcadores canônicos conhecidos na literatura."
         ],
         answer: 3,
-        justification: "A anotação dos clusters é realizada identificando os genes mais expressos diferencialmente em cada grupo (visualizados em heatmaps ou projetados sobre o UMAP, como CD3E, CD14, MS4A1 e GNLY) e comparando-os com marcadores canônicos estabelecidos na literatura para atribuir cada identidade celular."
+        justification: "Descobre-se a identidade celular de cada cluster identificando os genes mais expressos diferencialmente em cada grupo (analisados via heatmaps ou sobreposição de expressão no UMAP, como CD3E, CD14, MS4A1 e GNLY) e comparando-os com marcadores canônicos descritos na literatura."
     },
 
     // ==========================================
     // BLOCO B: DOCKING MOLECULAR (AULA 11)
     // ==========================================
     {
-        question: "O que é o atracamento molecular (molecular docking) e quais são os dois problemas fundamentais que essa técnica computacional busca resolver?",
+        question: "O que é o atracamento molecular e quais são os dois problemas principais que essa técnica busca resolver?",
         options: [
-            "É uma técnica experimental de cristalografia que determina a sequência primária de aminoácidos e o ponto isoelétrico de enzimas.",
-            "É um método computacional que prediz a geometria e a energia de ligação entre ligante e receptor, resolvendo dois problemas: (1) conformação/orientação do ligante no sítio e (2) predição da afinidade (energia livre de ligação).",
-            "É uma simulação de trajetória temporal em solvente explícito focada em calcular o dobramento de proteínas a partir do zero (ab initio) e a taxa de transcrição gênica.",
-            "É um algoritmo de alinhamento múltiplo de sequências que resolve a filogenia de receptores virais e a quantificação de mRNA por UMI."
+            "É um método experimental de difração de raios X que determina a estrutura primária do receptor e a taxa de degradação enzimática do ligante.",
+            "É um método computacional que prediz a conformação e orientação do ligante no sítio de ligação, além de estimar a energia livre de ligação.",
+            "É uma simulação de dinâmica em solvente explícito que calcula o dobramento completo da proteína e a velocidade de difusão celular do fármaco.",
+            "É um algoritmo de alinhamento estrutural que identifica homologia evolutiva entre receptores e quantifica a expressão diferencial de ligantes."
         ],
         answer: 1,
-        justification: "O atracamento molecular (molecular docking) é um método computacional que busca predizer a geometria e a energia de ligação entre um ligante e uma proteína receptora, dividindo-se em dois problemas centrais: (1) investigar e predizer a conformação e orientação do ligante no sítio de complexação e (2) predizer a afinidade do complexo (energia livre de ligação)."
+        justification: "O atracamento molecular (molecular docking) é um método computacional que prediz a geometria e a energia de ligação entre um ligante e uma proteína, dividindo-se em dois problemas: (1) investigar e predizer a conformação e orientação do ligante no sítio de complexação e (2) predizer a afinidade do complexo receptor-ligante (energia livre de ligação)."
     },
     {
-        question: "Em relação aos modelos de reconhecimento molecular que fundamentam o docking, como se diferenciam os modelos chave-fechadura, encaixe induzido e seleção conformacional?",
+        question: "Como se diferenciam os modelos de reconhecimento molecular chave-fechadura, encaixe induzido e seleção conformacional?",
         options: [
-            "No chave-fechadura o receptor muda de forma após a catálise; no encaixe induzido ambos são totalmente rígidos; na seleção conformacional o ligante degrada o sítio ativo.",
-            "Os três modelos assumem que o receptor é estático, diferenciando-se apenas pelo tipo de ligação covalente formada com o substrato.",
-            "No chave-fechadura ambos são rígidos e complementares; no encaixe induzido a ligação molda conformacionalmente o receptor; na seleção conformacional o ligante reconhece e estabiliza uma conformação pré-existente dentre várias em equilíbrio.",
-            "Na seleção conformacional o ligante força uma conformação inédita no receptor rígido, enquanto no chave-fechadura o sítio ativo só se forma na presença de ATP."
+            "No chave-fechadura o receptor altera sua estrutura; no encaixe induzido ambos são rígidos; na seleção conformacional o ligante cliva o sítio ativo.",
+            "Os três modelos consideram o receptor totalmente estático, variando apenas quanto ao tipo de interação eletrostática formada com o ligante.",
+            "No chave-fechadura ambos são rígidos; no encaixe induzido a ligação molda o receptor; na seleção conformacional o ligante estabiliza uma forma pré-existente.",
+            "Na seleção conformacional o ligante força uma conformação inédita no receptor rígido, enquanto no chave-fechadura o sítio depende de hidrólise de ATP."
         ],
         answer: 2,
-        justification: "No modelo chave-fechadura (Emil Fischer, 1894), receptor e ligante possuem formas rígidas e complementares. No encaixe induzido, a interação com o ligante promove rearranjos conformacionais no receptor para ajustar o sítio. Já na seleção conformacional, o receptor alterna dinamicamente entre várias conformações em equilíbrio e o ligante se liga seletivamente à forma complementar pré-existente."
+        justification: "No modelo chave-fechadura (Emil Fischer, 1894), receptor e ligante são estruturas rígidas e complementares. No encaixe induzido, a interação do ligante induz mudanças conformacionais no receptor para ajustar o sítio. Na seleção conformacional, o receptor oscila entre múltiplas conformações em equilíbrio e o ligante se liga seletivamente a uma forma complementar pré-existente."
     },
     {
-        question: "Quais são as quatro classes principais de funções de avaliação (scoring functions) utilizadas no atracamento molecular receptor-ligante?",
+        question: "Quais são as quatro classes principais de funções de avaliação utilizadas no atracamento molecular receptor-ligante?",
         options: [
-            "Baseadas em campo de força (force-field-based), empíricas (empirical), estatísticas/baseadas em conhecimento (knowledge-based/statistical) e de aprendizado de máquina (machine learning).",
-            "Lineares (PCA), não-lineares (UMAP), hierárquicas (UPGMA) e probabilísticas (Hidden Markov Models).",
-            "Termodinâmicas puras, cristalográficas, espectrométricas e de alinhamento local (BLAST).",
-            "Baseadas em UMI, baseadas em grid box, baseadas em RMSD e baseadas em solvatação implícita."
+            "Baseadas em campo de força, empíricas, estatísticas ou baseadas em conhecimento e de aprendizado de máquina.",
+            "Baseadas em componentes principais, projeção não-linear, agrupamento hierárquico e modelos ocultos de Markov.",
+            "Baseadas em alinhamento local, filogenia molecular, montagem de novo e predição de estrutura secundária.",
+            "Baseadas em solvatação explícita, cristalografia de raios X, ressonância magnética e espectrometria de massas."
         ],
         answer: 0,
-        justification: "As funções de avaliação classificam-se em quatro grupos principais: baseadas em campo de força (mecânica molecular, ex.: AutoDock4), empíricas (equação ponderada calibrada com dados experimentais, ex.: GlideScore), estatísticas ou baseadas em conhecimento (potenciais derivados de estruturas 3D reais, ex.: DrugScore) e de aprendizado de máquina (modelos como RF, SVM e redes neurais, ex.: RF-Score)."
+        justification: "As funções de avaliação (scoring functions) classificam-se em quatro grupos: baseadas em campo de força (ex.: AutoDock4), empíricas (ex.: GlideScore), estatísticas ou baseadas em conhecimento (ex.: DrugScore) e de aprendizado de máquina (ex.: RF-Score e NNScore)."
     },
     {
-        question: "Na preparação de entrada para o docking (como no fluxo com Meeko e AutoDock Vina), quais informações e arquivos são gerados para o receptor e o ligante, e o que define a caixa de busca?",
+        question: "Quais informações e arquivos são necessários para preparar o receptor e o ligante, e o que define a caixa de busca?",
         options: [
-            "Apenas arquivos FASTA sem coordenadas 3D, sendo a caixa de busca definida pelo peso molecular do ligante em daltons.",
-            "Matrizes esparsas .mtx para o receptor e arquivos .h5ad para o ligante, enquanto a caixa de busca é definida pela temperatura e pressão do sistema.",
-            "Estruturas desprotonadas em formato .sdf sem cargas atômicas, com a caixa de busca definida exclusivamente pelo número de resíduos hidrofóbicos da proteína.",
-            "Estruturas 3D protonadas e convertidas para .pdbqt (contendo coordenadas, cargas e tipos atômicos); a caixa de busca é definida pelas coordenadas do centro (center_x, y, z) e pelas dimensões nos três eixos (size_x, y, z) englobando o sítio de ligação."
+            "Sequências FASTA sem coordenadas 3D em formato .txt, com a caixa de busca definida automaticamente pelo peso molecular total do ligante.",
+            "Matrizes esparsas .mtx com contagens atômicas brutas, com a caixa de busca definida pela temperatura e pressão da simulação molecular.",
+            "Estruturas desprotonadas em formato .sdf sem cargas parciais, com a caixa de busca definida pelo número total de ligações peptídicas.",
+            "Estruturas 3D protonadas em formato .pdbqt com cargas e tipos atômicos, com a caixa definida pelas coordenadas do centro e dimensões X, Y e Z."
         ],
         answer: 3,
-        justification: "Receptor e ligante passam por protonação/ajuste químico (ex.: reduce2.py e scrub.py) e são convertidos em arquivos .pdbqt (via mk_prepare_receptor.py e mk_prepare_ligand.py), contendo coordenadas 3D, cargas e tipos atômicos (além de ligações rotacionáveis do ligante). A caixa de busca (grid box) é definida pelas coordenadas do centro e pelas dimensões nos eixos X, Y e Z ao redor do sítio de ligação."
+        justification: "Receptor e ligante precisam de estruturas 3D protonadas (ex.: via reduce2.py e scrub.py) e convertidas para o formato .pdbqt (via Meeko), contendo coordenadas, cargas e tipos atômicos (além de ângulos torsionais no ligante). A caixa de busca é definida pelas coordenadas do centro (center_x, y, z) e pelas dimensões nos três eixos (size_x, y, z) ao redor do sítio de ligação."
     },
     {
-        question: "No AutoDock Vina, o que representa o parâmetro exhaustiveness e quais são as consequências de definir uma caixa de busca grande demais ou pequena demais?",
+        question: "O que representa o parâmetro exhaustiveness no docking, e o que ocorre quando a caixa de busca é grande demais ou pequena demais?",
         options: [
-            "Representa a energia livre de ligação em kcal/mol; uma caixa grande demais impede qualquer movimento do ligante, enquanto uma caixa pequena demais gera falsos positivos fora da proteína.",
-            "É uma medida do esforço computacional da busca (maior valor aumenta acurácia e tempo); uma caixa grande demais eleva o custo computacional e favorece ligações inespecíficas (falsos positivos), enquanto uma pequena demais pode excluir parte do sítio e restringir a pose.",
-            "Define o número de átomos de hidrogênio adicionados ao ligante; o tamanho da caixa de busca não interfere no resultado porque o Vina explora toda a superfície da proteína automaticamente.",
-            "Indica a resolução cristalográfica do arquivo PDB; caixas pequenas demais aumentam exponencialmente o tempo de cálculo por concentrarem muitos mapas de afinidade."
+            "Representa a energia livre de ligação; caixas grandes impedem a rotação do ligante e caixas pequenas geram falsos positivos fora do receptor.",
+            "Mede o esforço computacional da busca; caixas grandes elevam o tempo e ligações inespecíficas, enquanto caixas pequenas podem cortar o sítio ativo.",
+            "Indica a resolução cristalográfica do PDB; o tamanho da caixa não afeta o cálculo porque o algoritmo explora toda a superfície proteica.",
+            "Define o número de átomos polares do ligante; caixas pequenas aumentam o tempo de execução por concentrarem excessivos mapas de afinidade."
         ],
         answer: 1,
-        justification: "O exhaustiveness mede o esforço computacional da busca conformacional (valores maiores aumentam a acurácia e o tempo de execução). Uma caixa de busca grande demais expande excessivamente o espaço amostral, elevando o tempo de cálculo e o risco de atracamento em sítios irrelevantes; já uma caixa pequena demais pode cortar o sítio ativo e impedir que o ligante assuma sua conformação correta."
+        justification: "O exhaustiveness mede o esforço computacional da busca conformacional (valores maiores aumentam a acurácia e o tempo de execução). Uma caixa de busca grande demais aumenta o custo computacional e favorece poses em sítios inespecíficos; já uma caixa pequena demais pode excluir parte do sítio de ligação e restringir artificialmente o encaixe."
     },
     {
-        question: "Qual é a diferença operacional entre o docking rígido e o docking flexível, e por que os mapas de afinidade (quando utilizados) são gerados apenas para a porção rígida do receptor?",
+        question: "Qual é a diferença entre docking rígido e flexível, e por que os mapas de afinidade são gerados apenas para a parte rígida do receptor?",
         options: [
-            "No docking rígido o ligante não possui ligações rotacionáveis, enquanto no flexível toda a cadeia principal da proteína é dobrada; mapas de afinidade são restritos à parte rígida por limitação de memória RAM.",
-            "No docking flexível apenas o solvente se move ao redor da proteína estática; os mapas de afinidade ignoram resíduos flexíveis porque eles não realizam interações eletrostáticas.",
-            "No docking rígido todo o receptor permanece fixo, enquanto no flexível cadeias laterais selecionadas do sítio se movem junto ao ligante; mapas de afinidade são estáticos e exigem coordenadas atômicas fixas, não podendo representar resíduos que se movem.",
-            "A única diferença é o uso da função vinardo no docking flexível; mapas de afinidade são gerados apenas para o ligante pois o receptor nunca muda de conformação."
+            "No rígido o ligante não possui ligações rotacionáveis e no flexível toda a proteína se dobra; os mapas ignoram resíduos flexíveis por falta de memória.",
+            "No flexível apenas as moléculas de água se movimentam ao redor da proteína estática; os mapas ignoram resíduos flexíveis por serem apolares.",
+            "No rígido o receptor fica fixo e no flexível cadeias laterais selecionadas se movem; mapas são estáticos e exigem coordenadas atômicas fixas.",
+            "No flexível apenas a função vinardo pode ser utilizada; os mapas são calculados somente para o ligante porque o receptor permanece inalterado."
         ],
         answer: 2,
-        justification: "No docking rígido, todo o receptor permanece estacionário enquanto apenas o ligante é flexível; no docking flexível, cadeias laterais específicas do receptor (separadas em um arquivo _flex.pdbqt) movimentam-se junto com o ligante. Os mapas de afinidade (gerados pelo autogrid4) são grades estáticas de potencial energético e só podem representar a porção rígida porque as coordenadas dos resíduos flexíveis mudam durante o cálculo."
+        justification: "No docking rígido, todo o receptor permanece fixo enquanto apenas o ligante é flexível; no docking flexível, cadeias laterais selecionadas do sítio (como a Thr315 em um arquivo _flex.pdbqt) movimentam-se junto com o ligante. Os mapas de afinidade do AutoDock4 (gerados pelo autogrid4) são grades estáticas e só podem representar a porção rígida porque as coordenadas dos resíduos flexíveis mudam durante o docking."
     },
     {
-        question: "Como interpretar os resultados de um docking (binding energy, RMSD e poses), o que a técnica não captura e de que maneira a dinâmica molecular e os experimentos de bancada a complementam?",
+        question: "Como interpretar binding energy, RMSD e poses no docking, o que a técnica não captura e como dinâmica molecular e bancada complementam?",
         options: [
-            "Valores mais negativos de binding energy indicam maior afinidade predita, o RMSD mede o desvio em ångströms em relação ao ligante experimental de referência e as poses são as conformações geradas; como o docking não captura a evolução temporal completa da proteína e do solvente, a dinâmica molecular avalia a estabilidade ao longo do tempo e a bancada valida fisicamente a ligação.",
-            "Valores mais positivos de binding energy indicam maior estabilidade, o RMSD mede a energia eletrostática do complexo e as poses são diferentes ligantes testados; a dinâmica molecular substitui a bancada por calcular mapas de afinidade estáticos.",
-            "O RMSD deve ser maximizado para provar que o ligante explorou fora da caixa de busca, enquanto a binding energy indica apenas o volume da cavidade; o docking já captura plenamente a solvatação explícita, dispensando ensaios experimentais.",
-            "As poses representam apenas as cadeias laterais do receptor, o RMSD corresponde ao parâmetro exhaustiveness e a binding energy mede a temperatura de desnaturação; a dinâmica molecular serve exclusivamente para converter arquivos PDB em PDBQT."
+            "Energia mais negativa indica maior afinidade, RMSD mede o desvio do ligante real e poses são conformações; dinâmica avalia estabilidade e bancada valida.",
+            "Energia mais positiva indica maior afinidade, RMSD mede cargas eletrostáticas e poses são ligantes distintos; dinâmica substitui ensaios de bancada.",
+            "RMSD alto garante melhor encaixe geométrico, energia mede o volume da caixa e poses são cadeias laterais; dinâmica gera mapas de afinidade estáticos.",
+            "Poses representam o esforço computacional, RMSD indica a temperatura de desnaturação e energia mede solvatação; dinâmica converte arquivos para PDBQT."
         ],
         answer: 0,
-        justification: "Na análise do docking, as poses representam as múltiplas conformações geradas para o ligante no sítio; valores menores (mais negativos) de binding energy indicam maior afinidade predita; e o RMSD (em ångströms) mede a distância estrutural até o 'ligante verdadeiro' de referência. Como o docking avalia estados pontuais com receptor rígido (ou poucos resíduos flexíveis) sem solvatação explícita contínua, a dinâmica molecular complementa avaliando a estabilidade do complexo ao longo do tempo, e os ensaios de bancada fornecem a validação experimental definitiva."
+        justification: "Na análise do docking, poses são as múltiplas conformações geradas para o ligante; valores menores (mais negativos) de binding energy indicam maior afinidade predita; e o RMSD (em ångströms) mede o desvio em relação ao ligante experimental de referência. Como o docking não captura a evolução temporal completa da proteína nem a solvatação explícita, a dinâmica molecular avalia a estabilidade do complexo ao longo do tempo e os experimentos de bancada validam fisicamente a interação."
     }
 ];
