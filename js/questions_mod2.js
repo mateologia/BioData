@@ -36,15 +36,16 @@ export const questionsMod2 = [
         justification: "O cell barcode identifica a célula de origem de cada transcrito capturado na gotícula. Já o UMI (Unique Molecular Identifier, de 4 a 10 pb) é adicionado durante a formação do cDNA para etiquetar cada molécula individual antes da amplificação, eliminando o ruído de duplicação por PCR e tornando a estimativa de expressão gênica mais precisa."
     },
     {
-        question: "O que medem as métricas nCount_RNA, nFeature_RNA e percent.mt no Seurat, e como elas são utilizadas durante o controle de qualidade (QC) e filtragem?",
+        {
+        question: "O que medem nCount_RNA, nFeature_RNA e percent.mt no Seurat, e como essas métricas orientam o controle de qualidade?",
         options: [
-            "nCount_RNA mede genes mitocondriais, nFeature_RNA mede isoformas e percent.mt indica a taxa de duplicação por PCR, mantendo-se apenas células com percent.mt acima de 50%.",
-            "nCount_RNA e nFeature_RNA quantificam apenas transcritos nucleares não codificantes, enquanto percent.mt identifica células em divisão mitótica ativa que devem ser priorizadas.",
-            "nFeature_RNA representa o total de moléculas de cDNA e nCount_RNA o número de clusters; valores extremos de ambos são mantidos para aumentar a variância do PCA.",
-            "nCount_RNA mede o total de moléculas (UMIs), nFeature_RNA mede o número de genes distintos e percent.mt mede a proporção de transcritos mitocondriais; filtram-se células com poucos genes/contagens (vazias/mortas), excesso de contagens (doublets) e alto percent.mt (células rompidas)."
+            "Medem o número de genes únicos, o total de UMIs e a fração mitocondrial; filtram-se valores baixos como doublets, valores altos como gotículas vazias e baixo percent.mt como células rompidas.",
+            "Medem o total de UMIs, o número de genes únicos e a fração mitocondrial; filtram-se valores baixos como células rompidas, valores altos como gotículas vazias e alto percent.mt como doublets.",
+            "Medem o total de UMIs, o número de genes únicos e a fração mitocondrial; filtram-se valores baixos como gotículas vazias ou mortas, valores altos como doublets e alto percent.mt como células rompidas.",
+            "Medem o total de UMIs, a fração mitocondrial e o número de genes únicos; filtram-se valores altos como células mortas, valores baixos como doublets e alto percent.mt como gotículas vazias."
         ],
-        answer: 3,
-        justification: "No controle de qualidade, nCount_RNA indica o número total de moléculas (UMIs) e nFeature_RNA indica o número de genes únicos detectados na célula: valores muito baixos sugerem gotículas vazias ou células mortas, enquanto valores muito altos apontam para doublets. Já percent.mt mede a fração de leituras mitocondriais, cuja elevação sinaliza células com membrana rompida que perderam RNA citoplasmático."
+        answer: 2,
+        justification: "nCount_RNA mede o total de moléculas (UMIs), nFeature_RNA mede o número de genes distintos detectados e percent.mt mede a porcentagem de leituras mitocondriais. Na filtragem, descartam-se células com contagens e genes muito baixos (gotículas vazias ou células mortas), muito altos (doublets) e com percent.mt elevado (células rompidas que perderam RNA citoplasmático)."
     },
     {
         question: "Qual é a sequência correta das etapas do fluxo padrão de análise no Seurat, e qual é a diferença funcional entre PCA e UMAP?",
