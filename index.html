@@ -46,12 +46,57 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Módulo 3 -->
+            <div class="module-card">
+                <h2>Módulo 3: Interpretação de Código e Gráficos</h2>
+                <div class="mode-buttons">
+                    <button class="btn mode-mod3-seq" data-module="mod3" data-mode="sequential">
+                        Modo Sequencial<br>
+                        <span class="btn-subtitle">Perguntas na ordem, opções embaralhadas</span>
+                    </button>
+                    <button class="btn mode-mod3-rnd" data-module="mod3" data-mode="random">
+                        Modo Aleatório<br>
+                        <span class="btn-subtitle">Perguntas e opções embaralhadas</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Acesso ao Guia de Gráficos -->
+            <div class="module-card guide-entry-card">
+                <h2>Material de Apoio — Tarefas 3 e 4</h2>
+                <div class="mode-buttons">
+                    <button id="btn-open-guide" class="btn guide-open-btn">
+                        📊 Guia de Interpretação dos Gráficos<br>
+                        <span class="btn-subtitle">PCA, UMAP, Heatmap, Violin, Feature, Dot, RMSD, Funnel e Box Plot</span>
+                    </button>
+                </div>
+            </div>
         </div>
+    </div>
+
+    <!-- Tela do Guia de Interpretação dos Gráficos -->
+    <div id="guide-screen" class="screen">
+        <button id="btn-guide-back" class="back-btn">⬅ Voltar ao Menu</button>
+        
+        <h2>Guia de Interpretação dos Gráficos</h2>
+        <p class="guide-subtitle">Tarefa 3 e 4 — Análise de dados</p>
+
+        <div class="guide-filters">
+            <button class="filter-chip active" data-filter="all">Todos (9)</button>
+            <button class="filter-chip" data-filter="scrna">scRNA-seq e Expressão (6)</button>
+            <button class="filter-chip" data-filter="docking">Docking e Estrutural (3)</button>
+        </div>
+
+        <div id="guide-cards-container" class="guide-grid"></div>
     </div>
 
     <!-- Tela do Quiz -->
     <div id="quiz-screen" class="screen">
-        <button id="btn-back-menu" class="back-btn">⬅ Voltar ao Menu</button>
+        <div class="quiz-top-actions">
+            <button id="btn-back-menu" class="back-btn">⬅ Voltar ao Menu</button>
+            <button id="btn-quiz-guide" class="back-btn guide-quick-btn">📊 Guia de Gráficos</button>
+        </div>
         
         <div class="stats">
             <span id="question-counter">Questão 1 / 30</span>
@@ -62,6 +107,12 @@
         </div>
         
         <div id="question-text" class="question-text"></div>
+        <pre id="question-code" class="code-box" hidden></pre>
+        <div id="plot-wrapper" class="plot-wrapper" hidden>
+            <img id="question-plot" class="plot-box" alt="Gráfico da questão" />
+            <span class="plot-hint">Clique no gráfico para ampliar</span>
+        </div>
+
         <div id="options-container" class="options-grid"></div>
         
         <div id="justification-container" class="justification-container">
@@ -90,6 +141,24 @@
         </div>
     </div>
 </div>
+
+<!-- Modal de zoom para os gráficos -->
+<dialog id="plot-modal" class="plot-modal">
+    <img id="modal-plot-img" alt="Gráfico ampliado" />
+    <button id="close-modal-btn" type="button" class="btn">Fechar (ESC)</button>
+</dialog>
+
+<!-- Modal de consulta rápida do guia durante o quiz -->
+<dialog id="guide-modal" class="guide-modal">
+    <div class="guide-modal-header">
+        <div>
+            <h3>Guia de Interpretação dos Gráficos</h3>
+            <span class="guide-subtitle">Tarefa 3 e 4 — Análise de dados</span>
+        </div>
+        <button id="close-guide-modal-btn" type="button" class="back-btn">✕ Fechar</button>
+    </div>
+    <div id="guide-modal-container" class="guide-grid"></div>
+</dialog>
 
 <script type="module" src="js/app.js"></script>
 </body>
